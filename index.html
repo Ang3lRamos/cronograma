@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cronograma de Automatizaciones</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f5f4f0;
+    --surface: #ffffff;
+    --surface2: #f0efe9;
+    --border: #e2e0d8;
+    --border2: #cccab8;
+    --text: #1a1917;
+    --text2: #6b6960;
+    --text3: #9b9a93;
+    --green: #1d7a5a;
+    --green-light: #d4eddf;
+    --amber: #b5620a;
+    --amber-light: #fdecd5;
+    --blue: #1a5fa8;
+    --blue-light: #ddeaf8;
+    --red: #b83232;
+    --red-light: #fce8e8;
+    --purple: #5e3aaa;
+    --purple-light: #ede8fa;
+    --teal: #0e7272;
+    --teal-light: #d9f0ef;
+    --coral: #c44b2b;
+    --coral-light: #fce8e2;
+    --gray-light: #eceae4;
+    --radius: 10px;
+    --radius-sm: 6px;
+    --shadow: 0 1px 3px rgba(0,0,0,.08), 0 4px 12px rgba(0,0,0,.05);
+    --shadow-modal: 0 8px 32px rgba(0,0,0,.18), 0 2px 8px rgba(0,0,0,.1);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  .app {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 2rem 1.5rem;
+  }
+
+  /* HEADER */
+  .header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 1.75rem;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .header-left h1 {
+    font-size: 20px;
+    font-weight: 600;
+    letter-spacing: -0.3px;
+    color: var(--text);
+  }
+  .header-left p {
+    font-size: 13px;
+    color: var(--text3);
+    margin-top: 2px;
+  }
+  .header-right {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  /* BUTTONS */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 7px 13px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border2);
+    background: var(--surface);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background .15s, border-color .15s;
+    white-space: nowrap;
+  }
+  .btn:hover { background: var(--surface2); border-color: var(--border2); }
+  .btn-primary { background: var(--text); color: #fff; border-color: var(--text); }
+  .btn-primary:hover { background: #333; border-color: #333; }
+  .btn-danger { color: var(--red); border-color: #f0c8c8; background: var(--surface); }
+  .btn-danger:hover { background: var(--red-light); border-color: #e8b0b0; }
+  .btn-sm { padding: 4px 9px; font-size: 12px; }
+  .btn svg { width: 14px; height: 14px; flex-shrink: 0; }
+
+  /* FILTER */
+  .filter-bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 1.25rem;
+    flex-wrap: wrap;
+  }
+  .filter-bar label { font-size: 12px; color: var(--text3); }
+  select.filter-sel {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    padding: 5px 10px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border2);
+    background: var(--surface);
+    color: var(--text);
+    cursor: pointer;
+  }
+
+  /* LEGEND */
+  .legend {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin-bottom: 1.5rem;
+  }
+  .leg {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 12px;
+    color: var(--text2);
+  }
+  .leg-dot { width: 10px; height: 10px; border-radius: 3px; flex-shrink: 0; }
+
+  /* PROJECT CARD */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    margin-bottom: 1rem;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    transition: box-shadow .2s;
+  }
+  .card:hover { box-shadow: 0 2px 8px rgba(0,0,0,.1), 0 6px 20px rgba(0,0,0,.07); }
+
+  .card-header {
+    padding: 12px 16px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+    border-bottom: 1px solid var(--border);
+  }
+  .card-meta { flex: 1; min-width: 0; }
+  .card-name {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .card-sub { font-size: 12px; color: var(--text3); margin-top: 2px; }
+
+  .card-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+    flex-wrap: wrap;
+  }
+
+  /* BADGES */
+  .badge {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 20px;
+    letter-spacing: 0.2px;
+  }
+  .badge-alta { background: var(--amber-light); color: var(--amber); }
+  .badge-media { background: var(--blue-light); color: var(--blue); }
+  .badge-baja { background: var(--green-light); color: var(--green); }
+
+  /* PHASE SELECT in card */
+  select.phase-sel {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    padding: 3px 7px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border2);
+    background: var(--surface2);
+    color: var(--text);
+    cursor: pointer;
+  }
+
+  /* GANTT */
+  .gantt {
+    padding: 12px 16px;
+  }
+  .gantt-week-row {
+    display: grid;
+    grid-template-columns: 110px 1fr;
+    gap: 8px;
+    margin-bottom: 5px;
+  }
+  .gantt-week-labels {
+    display: flex;
+  }
+  .gantt-week-label {
+    flex: 1;
+    font-size: 10px;
+    color: var(--text3);
+    text-align: center;
+    font-family: 'DM Mono', monospace;
+  }
+  .gantt-phase-row {
+    display: grid;
+    grid-template-columns: 110px 1fr;
+    gap: 8px;
+    margin-bottom: 4px;
+    align-items: center;
+  }
+  .gantt-phase-name {
+    font-size: 11px;
+    color: var(--text2);
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    white-space: nowrap;
+  }
+  .gantt-track {
+    position: relative;
+    height: 20px;
+    background: var(--surface2);
+    border-radius: 4px;
+    border: 1px solid var(--border);
+  }
+  .gantt-bar {
+    position: absolute;
+    height: 100%;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    padding: 0 6px;
+    font-size: 10px;
+    font-weight: 500;
+    white-space: nowrap;
+    overflow: hidden;
+    transition: opacity .2s;
+  }
+  .gantt-bar.done { opacity: 0.38; }
+  .gantt-bar.active { box-shadow: 0 0 0 2px var(--green); }
+  .bar-ent { background: #e2dff8; color: #3d2e8a; }
+  .bar-dis { background: #d4e8f8; color: #0e4a85; }
+  .bar-dev { background: #c8eedd; color: #0a5038; }
+  .bar-del { background: #fde0d0; color: #7a2f10; }
+
+  /* STATUS ROW */
+  .card-footer {
+    padding: 8px 16px;
+    border-top: 1px solid var(--border);
+    background: #fafaf7;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .status-dots { display: flex; gap: 4px; }
+  .sdot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--border2);
+    transition: background .2s;
+  }
+  .sdot.done { background: var(--green); }
+  .sdot.active { background: #f59e0b; }
+  .footer-label { font-size: 11px; color: var(--text3); }
+  .footer-phase { font-size: 11px; font-weight: 600; color: var(--text2); }
+  .footer-date { font-size: 11px; color: var(--text3); margin-left: auto; font-family: 'DM Mono', monospace; }
+
+  /* MODAL OVERLAY */
+  .overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(20,18,14,.55);
+    backdrop-filter: blur(3px);
+    -webkit-backdrop-filter: blur(3px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    padding: 1rem;
+  }
+  .overlay.hidden { display: none; }
+
+  .modal {
+    background: var(--surface);
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-modal);
+    padding: 1.5rem;
+    width: 100%;
+    max-width: 420px;
+    max-height: 90vh;
+    overflow-y: auto;
+    animation: pop .18s ease;
+  }
+  @keyframes pop {
+    from { transform: scale(.95); opacity: 0; }
+    to   { transform: scale(1);   opacity: 1; }
+  }
+  .modal h3 {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 1.25rem;
+  }
+  .field { margin-bottom: .875rem; }
+  .field label {
+    display: block;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text2);
+    margin-bottom: 4px;
+  }
+  .field input, .field select {
+    width: 100%;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    padding: 8px 10px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border2);
+    background: var(--bg);
+    color: var(--text);
+    outline: none;
+    transition: border-color .15s;
+  }
+  .field input:focus, .field select:focus { border-color: var(--text); }
+  .modal-actions {
+    display: flex;
+    gap: 8px;
+    justify-content: flex-end;
+    margin-top: 1.25rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border);
+  }
+
+  /* TOAST */
+  .toast {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%) translateY(10px);
+    background: var(--text);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 500;
+    padding: 9px 18px;
+    border-radius: 30px;
+    opacity: 0;
+    transition: opacity .25s, transform .25s;
+    pointer-events: none;
+    z-index: 2000;
+    white-space: nowrap;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  .empty {
+    text-align: center;
+    padding: 3rem 1rem;
+    color: var(--text3);
+    font-size: 13px;
+  }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <div class="header">
+    <div class="header-left">
+      <h1>Cronograma de automatizaciones</h1>
+      <p>Gestiona el avance de cada proyecto por fase</p>
+    </div>
+    <div class="header-right">
+      <button class="btn btn-primary" onclick="openModal()">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="2" x2="8" y2="14"/><line x1="2" y1="8" x2="14" y2="8"/></svg>
+        Nuevo proyecto
+      </button>
+      <button class="btn" onclick="exportJSON()">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10v3h10v-3M8 2v8M5 7l3 3 3-3"/></svg>
+        Exportar
+      </button>
+      <button class="btn" onclick="document.getElementById('importInput').click()">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10v3h10v-3M8 11V3M5 6l3-3 3 3"/></svg>
+        Importar
+      </button>
+      <input type="file" id="importInput" accept=".json" style="display:none" onchange="importJSON(event)">
+    </div>
+  </div>
+
+  <div class="filter-bar">
+    <label>Filtrar:</label>
+    <select class="filter-sel" id="filterSel" onchange="renderAll()">
+      <option value="all">Todos los proyectos</option>
+      <option value="alta">Prioridad alta</option>
+      <option value="media">Prioridad media</option>
+      <option value="baja">Prioridad baja</option>
+    </select>
+  </div>
+
+  <div class="legend">
+    <span class="leg"><span class="leg-dot" style="background:#e2dff8;border:1px solid #c5c0f0"></span>Entendimiento</span>
+    <span class="leg"><span class="leg-dot" style="background:#d4e8f8;border:1px solid #b0d0f0"></span>Diseño</span>
+    <span class="leg"><span class="leg-dot" style="background:#c8eedd;border:1px solid #9fd8c0"></span>Desarrollo</span>
+    <span class="leg"><span class="leg-dot" style="background:#fde0d0;border:1px solid #f0c0a8"></span>Entrega</span>
+    <span class="leg"><span class="leg-dot" style="background:#1d7a5a;border-radius:50%"></span>Fase activa</span>
+  </div>
+
+  <div id="projects"></div>
+</div>
+
+<!-- Modal agregar/editar -->
+<div class="overlay hidden" id="modalOverlay" onclick="handleOverlayClick(event,'modal')">
+  <div class="modal" id="modalBox">
+    <h3 id="modalTitle">Nuevo proyecto</h3>
+    <div class="field">
+      <label>Nombre del proyecto *</label>
+      <input type="text" id="fName" placeholder="Ej. Bot renovaciones Sufi">
+    </div>
+    <div class="field">
+      <label>Descripción / área</label>
+      <input type="text" id="fSub" placeholder="Ej. Mapfre y HDI · Operaciones">
+    </div>
+    <div class="field">
+      <label>Fecha de inicio</label>
+      <input type="text" id="fDate" placeholder="Ej. 4/05/2026">
+    </div>
+    <div class="field">
+      <label>Fecha estimada de finalización</label>
+      <input type="text" id="fEndDate" placeholder="Ej. 30/05/2026">
+    </div>
+    <div class="field">
+      <label>Prioridad</label>
+      <select id="fPrioridad">
+        <option value="alta">Alta</option>
+        <option value="media">Media</option>
+        <option value="baja">Baja</option>
+      </select>
+    </div>
+    <div class="field">
+      <label>Fase actual</label>
+      <select id="fStatus">
+        <option value="0">Entendimiento</option>
+        <option value="1">Diseño</option>
+        <option value="2">Desarrollo</option>
+        <option value="3">Entrega</option>
+      </select>
+    </div>
+    <div class="modal-actions">
+      <button class="btn" onclick="closeModal()">Cancelar</button>
+      <button class="btn btn-primary" onclick="saveProject()">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="2,9 6,13 14,4"/></svg>
+        Guardar
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal confirmar eliminar -->
+<div class="overlay hidden" id="confirmOverlay" onclick="handleOverlayClick(event,'confirm')">
+  <div class="modal" id="confirmBox" style="max-width:340px">
+    <h3 style="font-size:14px">Confirmar eliminación</h3>
+    <p id="confirmMsg" style="font-size:13px;color:#6b6960;margin-bottom:0"></p>
+    <div class="modal-actions">
+      <button class="btn" onclick="closeConfirm()">Cancelar</button>
+      <button class="btn btn-danger" onclick="confirmDelete()">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><polyline points="2,4 14,4"/><path d="M6,4V2h4v2M5,4v9h6V4"/></svg>
+        Eliminar
+      </button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const WEEKS = 4;
+const PHASE_NAMES = ["Entendimiento","Diseño","Desarrollo","Entrega"];
+const DEFAULT_PHASES = [
+  {name:"Entendimiento", week:0,    dur:0.5,  cls:"bar-ent"},
+  {name:"Diseño",        week:0.5,  dur:1,    cls:"bar-dis"},
+  {name:"Desarrollo",    week:1.5,  dur:1.5,  cls:"bar-dev"},
+  {name:"Entrega",       week:3,    dur:0.75, cls:"bar-del"},
+];
+
+let projects = [
+  {id:2, name:"Bot renovaciones Autos Sufi", sub:"Mapfre y HDI · Vigentes / cancelados", prioridad:"alta", startDate:"4/05/2026", statusIdx:2,
+   phases:[
+    {name:"Entendimiento",week:0,   dur:0.5, cls:"bar-ent"},
+    {name:"Diseño",       week:0.5, dur:1,   cls:"bar-dis"},
+    {name:"Desarrollo",   week:1.5, dur:1.5, cls:"bar-dev"},
+    {name:"Entrega",      week:3,   dur:0.75,cls:"bar-del"},
+  ]},
+  {id:1, name:"Base de datos equipo Bancolombia", sub:"Gerencia de cuenta · Análisis / Indicadores", prioridad:"alta", startDate:"4/05/2026", statusIdx:0,
+   phases:JSON.parse(JSON.stringify(DEFAULT_PHASES))},
+  {id:3, name:"Informe gestión Endosos", sub:"Consolidado Endosos + Sura Protegido · Banco", prioridad:"media", startDate:"5/05/2026", statusIdx:0,
+   phases:[
+    {name:"Entendimiento",week:0,    dur:0.5, cls:"bar-ent"},
+    {name:"Diseño",       week:0.5,  dur:0.75,cls:"bar-dis"},
+    {name:"Desarrollo",   week:1.25, dur:1.25,cls:"bar-dev"},
+    {name:"Entrega",      week:2.5,  dur:0.75,cls:"bar-del"},
+  ]},
+  {id:4, name:"Informes de gestión (Indicadores)", sub:"Todas las filiales · Operaciones", prioridad:"media", startDate:"4/05/2026", statusIdx:0,
+   phases:JSON.parse(JSON.stringify(DEFAULT_PHASES))},
+];
+
+let nextId = 20;
+let editingId = null;
+let deletingId = null;
+
+// TOAST
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2400);
+}
+
+// MODAL
+function openModal(id) {
+  editingId = id || null;
+  const p = id ? projects.find(x => x.id === id) : null;
+  document.getElementById('modalTitle').textContent = p ? 'Editar proyecto' : 'Nuevo proyecto';
+  document.getElementById('fName').value = p ? p.name : '';
+  document.getElementById('fSub').value = p ? p.sub : '';
+  document.getElementById('fDate').value = p ? p.startDate : '';
+  document.getElementById('fEndDate').value = p ? (p.endDate || '') : '';
+  document.getElementById('fPrioridad').value = p ? p.prioridad : 'alta';
+  document.getElementById('fStatus').value = p ? p.statusIdx : 0;
+  document.getElementById('modalOverlay').classList.remove('hidden');
+  setTimeout(() => document.getElementById('fName').focus(), 60);
+}
+function closeModal() { document.getElementById('modalOverlay').classList.add('hidden'); }
+
+function saveProject() {
+  const name = document.getElementById('fName').value.trim();
+  if (!name) { showToast('El nombre es obligatorio'); return; }
+  const data = {
+    name,
+    sub: document.getElementById('fSub').value.trim(),
+    startDate: document.getElementById('fDate').value.trim(),
+    endDate: document.getElementById('fEndDate').value.trim(),
+    prioridad: document.getElementById('fPrioridad').value,
+    statusIdx: parseInt(document.getElementById('fStatus').value),
+  };
+  if (editingId) {
+    const p = projects.find(x => x.id === editingId);
+    if (p) Object.assign(p, data);
+    showToast('Proyecto actualizado ✓');
+  } else {
+    projects.push({ id: nextId++, ...data, phases: JSON.parse(JSON.stringify(DEFAULT_PHASES)) });
+    showToast('Proyecto agregado ✓');
+  }
+  closeModal();
+  renderAll();
+}
+
+// CONFIRM DELETE
+function askDelete(id) {
+  deletingId = id;
+  const p = projects.find(x => x.id === id);
+  document.getElementById('confirmMsg').textContent = `¿Eliminar "${p ? p.name : 'este proyecto'}"? Esta acción no se puede deshacer.`;
+  document.getElementById('confirmOverlay').classList.remove('hidden');
+}
+function closeConfirm() { document.getElementById('confirmOverlay').classList.add('hidden'); deletingId = null; }
+function confirmDelete() {
+  if (deletingId != null) { projects = projects.filter(x => x.id !== deletingId); showToast('Proyecto eliminado'); }
+  closeConfirm();
+  renderAll();
+}
+
+// Click outside modal closes it
+function handleOverlayClick(e, which) {
+  if (which === 'modal' && e.target === document.getElementById('modalOverlay')) closeModal();
+  if (which === 'confirm' && e.target === document.getElementById('confirmOverlay')) closeConfirm();
+}
+
+// STATUS
+function updateStatus(id, val) {
+  const p = projects.find(x => x.id === id);
+  if (p) { p.statusIdx = parseInt(val); renderAll(); }
+}
+
+// EXPORT / IMPORT
+function exportJSON() {
+  const blob = new Blob([JSON.stringify(projects, null, 2)], {type:'application/json'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'cronograma_automatizaciones.json';
+  a.click();
+  showToast('Exportado ✓');
+}
+function importJSON(e) {
+  const file = e.target.files[0]; if (!file) return;
+  const r = new FileReader();
+  r.onload = ev => {
+    try {
+      const d = JSON.parse(ev.target.result);
+      if (!Array.isArray(d)) throw 0;
+      projects = d;
+      renderAll();
+      showToast('Importado ✓');
+    } catch { showToast('Archivo inválido'); }
+  };
+  r.readAsText(file);
+  e.target.value = '';
+}
+
+// RENDER
+function badgeHtml(p) {
+  const map = {alta:'badge-alta', media:'badge-media', baja:'badge-baja'};
+  const lbl = {alta:'Alta', media:'Media', baja:'Baja'};
+  return `<span class="badge ${map[p]||'badge-media'}">${lbl[p]||p}</span>`;
+}
+
+function renderProject(p) {
+  const ww = 100 / WEEKS;
+  const weekLabels = Array.from({length: WEEKS+1}, (_,i) =>
+    `<div class="gantt-week-label" style="width:${ww}%">${i===0?'Inicio':'S'+i}</div>`
+  ).join('');
+
+  const rows = p.phases.map((ph, i) => {
+    const left  = (ph.week / WEEKS * 100).toFixed(1);
+    const width = (ph.dur  / WEEKS * 100).toFixed(1);
+    const done   = i < p.statusIdx ? ' done' : '';
+    const active = i === p.statusIdx ? ' active' : '';
+    const icon   = i < p.statusIdx
+      ? `<svg style="width:11px;height:11px;color:#1d7a5a;flex-shrink:0" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="1,6 4,10 11,2"/></svg>`
+      : i === p.statusIdx
+        ? `<svg style="width:10px;height:10px;color:#f59e0b;flex-shrink:0" viewBox="0 0 12 12" fill="currentColor"><polygon points="2,1 11,6 2,11"/></svg>`
+        : '';
+    return `<div class="gantt-phase-row">
+      <div class="gantt-phase-name">${icon}${ph.name}</div>
+      <div class="gantt-track">
+        <div class="gantt-bar ${ph.cls}${done}${active}" style="left:${left}%;width:${width}%" title="${ph.name}">
+          ${ph.name}
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+
+  const dots = PHASE_NAMES.map((_,i) => {
+    const cls = i < p.statusIdx ? 'sdot done' : i === p.statusIdx ? 'sdot active' : 'sdot';
+    return `<span class="${cls}" title="${PHASE_NAMES[i]}"></span>`;
+  }).join('');
+
+  const phaseOpts = PHASE_NAMES.map((n,i) =>
+    `<option value="${i}"${i===p.statusIdx?' selected':''}>${n}</option>`
+  ).join('');
+
+  // Fecha fin con indicador de estado
+  let endDateHtml = '';
+  if (p.endDate) {
+    const parts = p.endDate.split('/');
+    let endLabel = p.endDate;
+    let endStyle = 'color:#9b9a93';
+    if (parts.length === 3) {
+      const d = new Date(parseInt(parts[2]), parseInt(parts[1])-1, parseInt(parts[0]));
+      const today = new Date(); today.setHours(0,0,0,0);
+      const diff = Math.round((d - today) / 86400000);
+      if (p.statusIdx === 4) {
+        endLabel = '✓ ' + p.endDate;
+        endStyle = 'color:#1d7a5a;font-weight:600';
+      } else if (diff < 0) {
+        endLabel = '⚠ ' + p.endDate + ' (vencido)';
+        endStyle = 'color:#b83232;font-weight:600';
+      } else if (diff <= 5) {
+        endLabel = '⏳ ' + p.endDate + ' (' + diff + 'd)';
+        endStyle = 'color:#b5620a;font-weight:600';
+      } else {
+        endLabel = '📅 ' + p.endDate;
+        endStyle = 'color:#6b6960';
+      }
+    }
+    endDateHtml = `<span class="footer-end" style="${endStyle};font-size:11px;font-family:'DM Mono',monospace;margin-left:auto" title="Fecha estimada de finalización">${endLabel}</span>`;
+  } else if (p.startDate) {
+    endDateHtml = `<span class="footer-date">${p.startDate}</span>`;
+  }
+
+  return `<div class="card">
+    <div class="card-header">
+      <div class="card-meta">
+        <div class="card-name" title="${p.name}">${p.name}</div>
+        <div class="card-sub">${p.sub||''}${p.startDate ? ' · Inicio: '+p.startDate : ''}</div>
+      </div>
+      <div class="card-actions">
+        ${badgeHtml(p.prioridad)}
+        <select class="phase-sel" onchange="updateStatus(${p.id},this.value)">${phaseOpts}</select>
+        <button class="btn btn-sm" onclick="openModal(${p.id})">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 2l3 3-9 9H2v-3L11 2z"/></svg>
+          Editar
+        </button>
+        <button class="btn btn-sm btn-danger" onclick="askDelete(${p.id})" title="Eliminar">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><polyline points="2,4 14,4"/><path d="M6,4V2h4v2M5,4v9h6V4"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="gantt">
+      <div class="gantt-week-row">
+        <div></div>
+        <div class="gantt-week-labels">${weekLabels}</div>
+      </div>
+      ${rows}
+    </div>
+    <div class="card-footer">
+      <span class="footer-label">Avance:</span>
+      <div class="status-dots">${dots}</div>
+      <span class="footer-phase">${PHASE_NAMES[p.statusIdx]||'-'}</span>
+      ${endDateHtml}
+    </div>
+  </div>`;
+}
+
+function renderAll() {
+  const f = document.getElementById('filterSel').value;
+  const list = f === 'all' ? projects : projects.filter(p => p.prioridad === f);
+  const el = document.getElementById('projects');
+  el.innerHTML = list.length
+    ? list.map(renderProject).join('')
+    : '<div class="empty">No hay proyectos con ese filtro.</div>';
+}
+
+// Keyboard close
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') { closeModal(); closeConfirm(); }
+});
+
+renderAll();
+</script>
+</body>
+</html>
